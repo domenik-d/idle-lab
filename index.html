@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1"
+    />
+    <title>Idle Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1 class="brand">Idle Lab</h1>
+      <nav class="topbar__actions">
+        <button class="btn btn--ghost" id="btn-export" title="Copy save">Export</button>
+        <button class="btn btn--ghost" id="btn-import" title="Paste save">Import</button>
+        <button class="btn btn--ghost" id="btn-settings" title="Settings">⚙</button>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Resource Overview -->
+      <section class="panel" aria-labelledby="res-title">
+        <div class="panel__header">
+          <h2 id="res-title">Resources</h2>
+        </div>
+        <div class="resource-grid">
+          <div class="resource-card">
+            <div class="resource-card__label">⚡ Energy</div>
+            <div class="resource-card__value" id="energy">0</div>
+            <div class="resource-card__rate" id="energy-rate">+0 /s</div>
+          </div>
+          <div class="resource-card">
+            <div class="resource-card__label">📦 Packages</div>
+            <div class="resource-card__value" id="packages">0</div>
+            <div class="resource-card__rate" id="packages-rate">+0 /s</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" id="btn-click">Generate ⚡ (+1)</button>
+        </div>
+      </section>
+
+      <!-- Generators -->
+      <section class="panel" aria-labelledby="gen-title">
+        <div class="panel__header">
+          <h2 id="gen-title">Generators</h2>
+          <div class="panel__sub">Buy items that produce resources automatically.</div>
+        </div>
+        <div class="list" id="generators-list">
+          <!-- Filled by JS: generator cards -->
+        </div>
+      </section>
+
+      <!-- Inventory -->
+      <section class="panel" aria-labelledby="inv-title">
+        <div class="panel__header">
+          <h2 id="inv-title">Inventory</h2>
+          <div class="panel__sub">Items you own that may boost production.</div>
+        </div>
+        <div class="list" id="inventory-list">
+          <!-- later -->
+        </div>
+      </section>
+
+      <!-- Upgrades -->
+      <section class="panel" aria-labelledby="upg-title">
+        <div class="panel__header">
+          <h2 id="upg-title">Upgrades</h2>
+          <div class="panel__sub">Permanent improvements you can purchase.</div>
+        </div>
+        <div class="grid" id="upgrades-grid">
+          <!-- upgrade buttons from JS -->
+        </div>
+      </section>
+
+      <!-- Prestige -->
+      <section class="panel panel--accent" aria-labelledby="pre-title">
+        <div class="panel__header">
+          <h2 id="pre-title">Prestige: Publish</h2>
+          <div class="panel__sub">
+            Reset for long-term bonuses. (You’ll keep Publications.)
+          </div>
+        </div>
+        <div class="prestige">
+          <div class="prestige__info">
+            <div>Publications: <span id="pubs">0</span></div>
+            <div>On publish you will gain: <span id="pubs-gain">0</span></div>
+          </div>
+          <button class="btn btn--danger" id="btn-prestige" disabled>Publish & Reset</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div id="status">Saved ✓</div>
+      <div>v0.0.1</div>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>
